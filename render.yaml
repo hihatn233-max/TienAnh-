@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: tienanh2011-hub
+    runtime: node
+    plan: free
+    buildCommand: npm run check
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: AI_DAILY_REQUEST_LIMIT
+        value: "100"
